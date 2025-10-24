@@ -1,0 +1,43 @@
+syntax = "proto3";
+package geometry;
+
+service Calculator {
+  rpc hitungpersegi (PersegiRequest) returns (LuasPResponse);
+  rpc hitungpersegipanjang (PersegiPanjangRequest) returns (LuasPPResponse);
+  rpc hitungsegitiga (SegitigaRequest) returns (LuasSResponse);
+  rpc hitunglingkaran (LingkaranRequest) returns (LuasLResponse);
+}
+
+message PersegiRequest {
+  int32 sisi = 1;
+}
+
+message LuasPResponse {
+  double luas = 1;
+}
+
+message PersegiPanjangRequest {
+  int32 panjang = 1;
+  int32 lebar = 2;
+}
+
+message LuasPPResponse {
+  double luas = 1;
+}
+
+message SegitigaRequest {
+  int32 alas = 1;
+  int32 tinggi = 2;
+}
+
+message LuasSResponse {
+  double luas = 1;
+}
+
+message LingkaranRequest {
+  int32 jari_jari = 1;
+}
+
+message LuasLResponse {
+  double luas = 1;
+}
